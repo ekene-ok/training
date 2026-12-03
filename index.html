@@ -227,8 +227,9 @@ function renderWeeks(){
 
 function exHTML(d,e,i){
   const st=exState(d,i),tt=segTotal(e);
+  const mv=e.mv||((e.n==='Warm-up'||e.n==='Cool-down stretch')&&e.tm?e.tm.filter(s=>s[2]==='w').map(s=>[s[0],mmss(s[1])]):null);
   return `<li><button class="ck" data-a="ck" data-i="${i}" aria-pressed="${!!st.c}" aria-label="Mark ${esc(e.n)} done">${st.c?'✓':''}</button>
-  <div class="en"><b>${esc(e.n)}</b> <span class="tg">${esc(e.t)}</span><p>${esc(e.c)}</p>${e.mv?`<ol class="mv">${e.mv.map(m=>`<li><b>${esc(m[0])}</b><span>${esc(m[1])}</span></li>`).join('')}</ol>`:''}</div>
+  <div class="en"><b>${esc(e.n)}</b> <span class="tg">${esc(e.t)}</span><p>${esc(e.c)}</p>${mv?`<ol class="mv">${mv.map(m=>`<li><b>${esc(m[0])}</b><span>${esc(m[1])}</span></li>`).join('')}</ol>`:''}</div>
   <div class="acts">${e.tm?`<button class="tb" data-a="tm" data-i="${i}">Start timer · ${mmss(tt)}</button>`:''}${e.rs?`<button class="tb r" data-a="rs" data-i="${i}">Rest ${e.rs}s</button>`:''}
   <input data-a="nt" data-i="${i}" placeholder="${mode(d)==='gym'?'Weight used, reps, notes':'Reps done, how it felt'}" value="${esc(st.v||'')}" aria-label="Notes for ${esc(e.n)}"></div></li>`;
 }
