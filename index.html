@@ -205,8 +205,8 @@ const ease=u=>u<.5?2*u*u:1-2*(1-u)*(1-u);
 const ST={};
 const FR=front({});
 const PU_TOP={t:71,l1:[-71,-71,0],l2:[-72,-72,0],a1:[0,0],a2:[1,1]};
-const BR_DOWN={t:-90,ha:-90,a1:[92,92],a2:[90,90],l1:[140,-40,90],l2:[142,-38,90]};
-const BR_UP={t:-110,ha:-95,a1:[92,92],a2:[90,90],l1:[120,-15,90],l2:[122,-13,90]};
+const BR_DOWN={t:-90,ha:-90,a1:[92,92],a2:[90,90],l1:[156,24,90],l2:[157,23,90]};
+const BR_UP={t:-118,ha:-95,a1:[92,92],a2:[90,90],l1:[111,3,90],l2:[112,2,90]};
 const DB={t:-90,ha:-90,a1:[180,180],a2:[178,178],l1:[180,90,160],l2:[178,88,160]};
 const WALL_A=front({a1:[100,180],a2:[-100,-180]});
 const RS={a1:[15,80],a2:[12,78]};
@@ -218,42 +218,42 @@ const D={
   tips:['Big slow circles with straight arms','Go forwards for half the time, then backwards','Keep your shoulders relaxed, away from your ears']},
  sidereach:{name:'Side step and reach',fr:[FR,front({t:10,l1:[24,24,60],a2:[160,150],a1:[12,6]}),FR,front({t:-10,l2:[-24,-24,-60],a1:[-160,-150],a2:[-12,-6]})],dur:600,
   tips:['Step out wide to one side','Reach the opposite arm up and over your head','Step back in and switch sides']},
- heeltaps:{name:'Heel taps, front and back',fr:[{},{l1:[32,32,130],a1:[-20,0],a2:[20,30]},{},{l1:[-20,-35,-60],a1:[20,30],a2:[-20,0]}],dur:450,
+ heeltaps:{name:'Heel taps, front and back',fr:[{},{l1:[32,32,130],a1:[-20,0],a2:[20,30]},{},{l1:[-20,-35,-60],a1:[20,30],a2:[-20,0]}],dur:450,pin:'an2',
   tips:['Tap one heel out in front, then the toes behind you','Light taps, keep your weight on the standing leg','Switch legs every few taps']},
- calfstretch:{name:'Calf stretch on a wall',fr:[{t:15,a1:[85,90],a2:[83,88],l1:[25,-5,90],l2:[-25,-25,90]},{t:20,a1:[80,92],a2:[78,90],l1:[32,-10,90],l2:[-27,-27,90]}],dur:1600,hold:600,
+ calfstretch:{name:'Calf stretch on a wall',fr:[{t:15,a1:[85,90],a2:[83,88],l1:[25,-5,90],l2:[-25,-25,90]},{t:20,a1:[80,92],a2:[78,90],l1:[32,-10,90],l2:[-27,-27,90]}],dur:1600,hold:600,pin:'w1',
   props:j=>`<line x1="${j.w1[0]+3}" y1="${FLOOR}" x2="${j.w1[0]+3}" y2="20" class="pr"/>`,
   tips:['Hands on the wall, back leg straight','Press the back heel into the floor','Hold steady, you should feel it in the back calf, then switch']},
- hamstring:{name:'Seated hamstring reach',fr:[{t:10,a1:[80,85],a2:[78,83],l1:[90,90,180],l2:[90,90,178]},{t:50,ha:62,a1:[100,100],a2:[98,98],l1:[90,90,180],l2:[90,90,178]}],dur:1600,hold:600,
+ hamstring:{name:'Seated hamstring reach',fr:[{t:10,a1:[80,85],a2:[78,83],l1:[90,90,180],l2:[90,90,178]},{t:50,ha:62,a1:[100,100],a2:[98,98],l1:[90,90,180],l2:[90,90,178]}],dur:1600,hold:600,pin:'hip',
   tips:['Sit tall with your legs out in front','Reach toward your toes until you feel a stretch','Soft knees are fine, never bounce']},
- hipflexor:{name:'Supported hip flexor stretch',fr:[{a1:[-35,65],a2:[-33,63],l1:[90,0,90],l2:[-15,-90,-90]},{x:106,t:-6,a1:[-35,65],a2:[-33,63],l1:[80,-8,90],l2:[-28,-92,-90]}],dur:1600,hold:600,
-  tips:['Half kneel, one foot forward, hold a chair if you need balance','Squeeze the glute of the back leg and ease your hips forward','Feel it at the front of the back hip, then switch']},
- chest:{name:'Doorway chest stretch',fr:[{a1:[-90,180]},{x:104,a1:[-110,195],l1:[15,0,90]}],dur:1600,hold:600,
+ hipflexor:{name:'Supported hip flexor stretch',fr:[{a1:[-35,65],a2:[-33,63],l1:[90,0,90],l2:[-15,-90,-90]},{t:-6,a1:[-35,65],a2:[-33,63],l1:[80,-8,90],l2:[-28,-92,-90]}],dur:1600,hold:600,
+  pin:'k2',tips:['Half kneel, one foot forward, hold a chair if you need balance','Squeeze the glute of the back leg and ease your hips forward','Feel it at the front of the back hip, then switch']},
+ chest:{name:'Doorway chest stretch',fr:[{a1:[-90,180]},{a1:[-110,195],l1:[15,0,90]}],dur:1600,hold:600,pin:'w1',
   props:j=>`<line x1="${j.w1[0]-2}" y1="${FLOOR}" x2="${j.w1[0]-2}" y2="22" class="pr"/>`,
   tips:['Forearm on the door frame, elbow at shoulder height','Step through gently until you feel it across the chest','Breathe slowly, then switch sides']},
  squat:{name:'Bodyweight squat',fr:[{a1:[85,85],a2:[83,83]},{t:35,a1:[85,85],a2:[83,83],l1:[80,-30,90],l2:[78,-28,90]}],dur:900,hold:200,
-  tips:['Feet shoulder width, toes slightly out','Sit back and down like there is a chair behind you','Chest up, knees follow the toes, drive up through the heels']},
- pushup:{name:'Push-up',fr:[PU_TOP,{t:87,l1:[-87,-87,0],l2:[-88,-88,0],a1:[-100,30],a2:[-99,31]}],dur:1100,hold:150,
+  pin:'an1',tips:['Feet shoulder width, toes slightly out','Sit back and down like there is a chair behind you','Chest up, knees follow the toes, drive up through the heels']},
+ pushup:{name:'Push-up',fr:[PU_TOP,{t:87,l1:[-87,-87,0],l2:[-88,-88,0],a1:[-85,52],a2:[-84,53]}],dur:1100,hold:150,pin:'t1',
   tips:['Hands just wider than shoulders, body in one straight line','Lower for 2 seconds until your chest is just above the floor','Drop to your knees for the last few reps if your hips start to sag']},
- bridge:{name:'Glute bridge',fr:[BR_DOWN,BR_UP],dur:1000,hold:300,
+ bridge:{name:'Glute bridge',fr:[BR_DOWN,BR_UP],dur:1000,hold:300,pin:'an1',
   props:()=>'',
   tips:['On your back, knees bent, feet flat and close to your hips','Push through your heels and lift your hips','Squeeze your glutes at the top, ribs down, then lower slowly']},
- bridgemarch:{name:'Glute bridge march',fr:[BR_UP,Object.assign({},BR_UP,{l1:[175,95,150]}),BR_UP,Object.assign({},BR_UP,{l2:[173,93,150]})],dur:650,hold:150,
+ bridgemarch:{name:'Glute bridge march',fr:[BR_UP,Object.assign({},BR_UP,{l1:[175,95,150]}),BR_UP,Object.assign({},BR_UP,{l2:[173,93,150]})],dur:650,hold:150,pin:'sh',
   tips:['Lift into a bridge first','Lift one knee toward your chest, then the other','Keep your hips level and high the whole time']},
- deadbug:{name:'Dead bug',fr:[DB,Object.assign({},DB,{a1:[262,262],l2:[100,100,150]}),DB,Object.assign({},DB,{a2:[260,260],l1:[100,100,150]})],dur:900,hold:150,
+ deadbug:{name:'Dead bug',fr:[DB,Object.assign({},DB,{a1:[262,262],l2:[100,100,150]}),DB,Object.assign({},DB,{a2:[260,260],l1:[100,100,150]})],dur:900,hold:150,pin:'sh',
   tips:['On your back, arms up, knees bent over your hips','Lower one arm overhead and the opposite leg out long','Keep your low back gently pressed into the floor, then switch']},
- plank:{name:'Plank',fr:[{t:83,l1:[-83,-83,0],l2:[-84,-84,0],a1:[0,90],a2:[1,89]},{t:82,l1:[-82,-82,0],l2:[-83,-83,0],a1:[0,90],a2:[1,89]}],dur:1400,
+ plank:{name:'Plank',fr:[{t:83,l1:[-83,-83,0],l2:[-84,-84,0],a1:[0,90],a2:[1,89]},{t:82,l1:[-82,-82,0],l2:[-83,-83,0],a1:[0,90],a2:[1,89]}],dur:1400,pin:'t1',
   tips:['Forearms down, elbows under shoulders','Body in one straight line from head to heels','Squeeze glutes, brace your stomach, keep breathing']},
- sideplank:{name:'Side plank',fr:[{t:77,l1:[-77,-77,-77],l2:[-78,-78,-78],a1:[0,90],a2:[180,180]},{t:82,l1:[-72,-72,-72],l2:[-73,-73,-73],a1:[0,90],a2:[180,180]}],dur:1300,hold:300,
+ sideplank:{name:'Side plank',fr:[{t:77,l1:[-77,-77,-77],l2:[-78,-78,-78],a1:[0,90],a2:[180,180]},{t:78,l1:[-76,-76,-76],l2:[-77,-77,-77],a1:[0,90],a2:[172,172]}],dur:1300,hold:300,pin:'w1',
   tips:['Elbow under shoulder, lift your hips off the floor','Body in a straight line, top arm reaching up or hand on your hip','Weeks 1 to 3: keep your knees down, weeks 4 to 6: feet stacked']},
- lunge:{name:'Reverse lunge',fr:[{},{t:5,a1:[10,20],a2:[-8,10],l1:[-10,-80,-60],l2:[80,0,90]},{},{t:5,a1:[-8,10],a2:[10,20],l2:[-10,-80,-60],l1:[80,0,90]}],dur:800,hold:150,
+ lunge:{name:'Reverse lunge',fr:[{},{t:3,a1:[12,25],a2:[-10,5],l1:[-20,-95,40],l2:[85,0,90]},{},{t:3,a1:[-10,5],a2:[12,25],l2:[-20,-95,40],l1:[85,0,90]}],dur:850,hold:150,pin:['an2','an2','an1','an1'],
   tips:['Step one foot back and lower the back knee toward the floor','Front knee stays over the front ankle','Push through the front heel to stand, then switch legs']},
- row:{name:'Doorframe row',fr:[{x:95,t:-20,a1:[80,80],a2:[79,79],l1:[20,20,90],l2:[20,20,90]},{x:103.9,t:-8,a1:[7,116],a2:[6,115],l1:[8,8,90],l2:[8,8,90]}],dur:1000,hold:200,
+ row:{name:'Doorframe row',fr:[{t:-20,a1:[80,80],a2:[79,79],l1:[20,20,90],l2:[20,20,90]},{t:-8,a1:[7,116],a2:[6,115],l1:[8,8,90],l2:[8,8,90]}],dur:1000,hold:200,
   props:j=>`<line x1="${j.w1[0]+3}" y1="${FLOOR}" x2="${j.w1[0]+3}" y2="14" class="pr"/>`,
-  tips:['Hold the door frame with both hands, feet close to the frame','Lean back with straight arms and a straight body','Pull your chest to your hands, squeezing the shoulder blades, then lower slowly']},
- wallsit:{name:'Wall sit',fr:[{a1:[30,100],a2:[28,98],l1:[90,0,90],l2:[88,0,90]},{a1:[30,100],a2:[28,98],l1:[89,1,90],l2:[87,1,90]}],dur:1400,
+  pin:'an1',tips:['Hold the door frame with both hands, feet close to the frame','Lean back with straight arms and a straight body','Pull your chest to your hands, squeezing the shoulder blades, then lower slowly']},
+ wallsit:{name:'Wall sit',fr:[{a1:[30,100],a2:[28,98],l1:[90,0,90],l2:[88,0,90]},{a1:[30,100],a2:[28,98],l1:[89,1,90],l2:[87,1,90]}],dur:1400,pin:'sh',
   props:j=>`<line x1="${j.sh[0]-5}" y1="${FLOOR}" x2="${j.sh[0]-5}" y2="20" class="pr"/>`,
   tips:['Back flat on the wall, slide down','Go only as low as feels steady, thighs parallel is the goal','Knees over ankles, keep breathing']},
- calfraise:{name:'Standing calf raise',fr:[{},{l1:[0,0,155],l2:[0,0,153]}],dur:800,hold:250,
+ calfraise:{name:'Standing calf raise',fr:[{},{l1:[0,0,155],l2:[0,0,153]}],dur:800,hold:250,pin:'t1',
   tips:['Stand tall, hold a wall for balance if needed','Rise onto the balls of your feet and pause','Lower slowly all the way down']},
  angels:{name:'Wall angels',fr:[WALL_A,front({a1:[150,165],a2:[-150,-165]})],dur:1200,hold:200,
   tips:['Back, head and arms against the wall','Slide your arms up overhead, then back down to a W','Move slowly, only as far as you can keep contact']},
@@ -261,7 +261,7 @@ const D={
   tips:['Step one foot out wide as both arms reach overhead','Step back in and switch sides','Keep a steady rhythm, no jumping needed']},
  jacks:{name:'Jumping jacks',fr:[FR,front({lift:8,a1:[90,90],a2:[-90,-90],l1:[10,10,60],l2:[-10,-10,-60]}),front({a1:[165,172],a2:[-165,-172],l1:[20,20,60],l2:[-20,-20,-60]}),front({lift:8,a1:[90,90],a2:[-90,-90],l1:[10,10,60],l2:[-10,-10,-60]})],dur:260,lin:1,
   tips:['Jump feet out as arms go overhead','Land softly on the balls of your feet','Switch to low-impact jacks any time your knees complain']},
- taps:{name:'Plank shoulder taps',fr:[PU_TOP,Object.assign({},PU_TOP,{a1:[40,-140]}),PU_TOP,Object.assign({},PU_TOP,{a2:[40,-140]})],dur:550,hold:150,
+ taps:{name:'Plank shoulder taps',fr:[PU_TOP,Object.assign({},PU_TOP,{a1:[40,-140]}),PU_TOP,Object.assign({},PU_TOP,{a2:[40,-140]})],dur:550,hold:150,pin:'t1',
   tips:['High plank, feet wider than hips for balance','Tap one hand to the opposite shoulder, then switch','Keep your hips as still as you can']},
  rope:{name:'Skipping rope',fr:[Object.assign({},RS),Object.assign({},RS,{lift:7,l1:[2,6,150],l2:[0,4,150]})],dur:320,lin:1,rope:1,
   tips:['Small low hops, both feet, soft knees','Turn the rope with your wrists, elbows close to your sides','Swap to rope-free side step-touches if feet or knees complain']},
@@ -273,20 +273,26 @@ const D={
 const prep=()=>{for(const k in D){const d=D[k];d.P=d.fr.map(f=>Object.assign({},BASE,f));
   const j=fk(d.P[0]);let a=1e9,b=-1e9;for(const q in j){a=Math.min(a,j[q][0]);b=Math.max(b,j[q][0])}
   const dx=100-(a+b)/2;d.P.forEach(p=>p.x+=dx);d.j0=fk(d.P[0]);
+  if(d.pin)d.pinX=d.j0[Array.isArray(d.pin)?d.pin[0]:d.pin][0];
   let x0=1e9,x1=-1e9,y0=1e9;const T=(d.dur+(d.hold||0))*d.P.length;
-  for(let i=0;i<48;i++){const q=fk(poseAt(d,T*i/48).p);for(const n in q){x0=Math.min(x0,q[n][0]-(n==='head'?L.hr:3));x1=Math.max(x1,q[n][0]+(n==='head'?L.hr:3));y0=Math.min(y0,q[n][1]-(n==='head'?L.hr:3))}}
+  for(let i=0;i<48;i++){const q=jointsAt(d,T*i/48).j;for(const n in q){x0=Math.min(x0,q[n][0]-(n==='head'?L.hr:3));x1=Math.max(x1,q[n][0]+(n==='head'?L.hr:3));y0=Math.min(y0,q[n][1]-(n==='head'?L.hr:3))}}
   if(d.rope)y0=Math.min(y0,d.j0.hip[1]-82);
   const pad=12,H0=FLOOR+8-(y0-pad),W0=x1-x0+2*pad,W=Math.max(W0,H0*200/140,120),H=W*140/200;
   d.vb=[(x0+x1)/2-W/2,FLOOR+8-H,W,H];}};
 
 function poseAt(d,ms){
   const n=d.P.length,h=d.hold||0,seg=d.dur+h,T=seg*n,t=((ms%T)+T)%T,i=Math.floor(t/seg),r=t-i*seg;
-  const u=r<h?0:(r-h)/d.dur;return{p:mix(d.P[i],d.P[(i+1)%n],d.lin?u:ease(u)),ph:t/T};
+  const u=r<h?0:(r-h)/d.dur;return{p:mix(d.P[i],d.P[(i+1)%n],d.lin?u:ease(u)),ph:t/T,i};
+}
+function jointsAt(d,ms){
+  const r=poseAt(d,ms),j=fk(r.p);
+  if(d.pin){const pj=Array.isArray(d.pin)?d.pin[r.i]:d.pin,dx=d.pinX-j[pj][0];for(const k in j)j[k]=[j[k][0]+dx,j[k][1]]}
+  return{j,p:r.p,ph:r.ph};
 }
 prep();
 const ln=(a,b,c)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" class="${c}"/>`;
 function draw(d,ms){
-  const{p,ph}=poseAt(d,ms),j=fk(p);const v=d.vb;let s=`<line x1="${v[0]}" y1="${FLOOR}" x2="${v[0]+v[2]}" y2="${FLOOR}" class="fl"/>`;
+  const{p,ph,j}=jointsAt(d,ms);const v=d.vb;let s=`<line x1="${v[0]}" y1="${FLOOR}" x2="${v[0]+v[2]}" y2="${FLOOR}" class="fl"/>`;
   if(d.pad){const off=(ms/12)%12;s+=`<rect x="${d.j0.hip[0]-42}" y="${FLOOR-4}" width="84" height="7" rx="3" class="pd"/>`;
     for(let x=d.j0.hip[0]-38+(12-off);x<d.j0.hip[0]+38;x+=12)s+=`<line x1="${x.toFixed(1)}" y1="${FLOOR-1}" x2="${(x+4).toFixed(1)}" y2="${FLOOR-1}" class="bl"/>`}
   if(d.props)s+=d.props(d.j0);
