@@ -87,6 +87,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .notes{margin-top:34px}.notes ul{padding-left:18px;margin:6px 0 16px}.notes li{margin:4px 0}
 details{background:var(--sf);border-radius:14px;padding:12px 16px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:600;min-height:28px}
+.rm{color:var(--mu);font-size:15px;margin:6px 0 10px}.rm b{color:var(--ink)}
+.rf{display:block;font-size:14px;font-weight:600;margin:10px 0}.rf input{display:block;width:100%;margin-top:4px;min-height:44px;font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink)}
 /* timer overlay */
 .ov{position:fixed;inset:0;z-index:9;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
 .ov.on{display:flex}
@@ -151,6 +153,8 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
       <li>A quick check-in with a doctor before starting a new plan is a good idea</li>
       <li>Missed a day? Skip it and carry on with the next one, no catching up</li>
     </ul></details>
+    <h2 style="margin-top:30px">Reminders</h2>
+    <div id="rem"></div>
     <p style="margin-top:18px"><button class="btn g" id="reset">Reset all progress</button></p>
   </section>
 </div>
@@ -456,7 +460,7 @@ document.getElementById('list').addEventListener('click',ev=>{
   if(a==='tm'){const e=exList(d)[i];openTimer(e.tm,`${d.title} · ${e.n}`,()=>{setEx(d,i,{c:true});renderList()});return}
   if(a==='rs'){const e=exList(d)[i];openTimer([['Rest between sets',e.rs,'r']],`${e.n} · rest`,null);return}
   if(a==='ef'){S.note=S.note||{};const n=S.note[d.id]=S.note[d.id]||{};n.ef=n.ef===t.dataset.v?null:t.dataset.v;save();renderList();return}
-  if(a==='cp'){if(S.done[d.id])delete S.done[d.id];else S.done[d.id]={at:new Date().toISOString()};save();render();return}
+  if(a==='cp'){if(S.done[d.id])delete S.done[d.id];else S.done[d.id]={at:new Date().toISOString()};save();render();if(!d.opt)syncDone();return}
 });
 document.getElementById('list').addEventListener('input',ev=>{
   const t=ev.target,card=t.closest('.day'),d=byId(card?.dataset.id);if(!d)return;
@@ -465,7 +469,7 @@ document.getElementById('list').addEventListener('input',ev=>{
 });
 const rb=document.getElementById('reset');let armed=false;
 rb.onclick=()=>{if(!armed){armed=true;rb.textContent='Tap again to erase everything';setTimeout(()=>{armed=false;rb.textContent='Reset all progress'},4000);return}
-  S={done:{},ex:{},mode:{}};save();armed=false;rb.textContent='Reset all progress';render()};
+  S={done:{},ex:{},mode:{},rem:S.rem};save();syncDone();armed=false;rb.textContent='Reset all progress';render()};
 
 /* timer */
 const ov=document.getElementById('ov'),arc=document.getElementById('arc'),C=339.3;
@@ -516,6 +520,53 @@ document.addEventListener('keydown',e=>{if(!ov.classList.contains('on'))return;i
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&ov.classList.contains('on')){try{T.lock=await navigator.wakeLock?.request('screen')}catch(e){}}});
 
 render();
+/* reminders: 6 pm push on compulsory days when the workout is not ticked off */
+const REMIND_URL='';
+const remEl=document.getElementById('rem');
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const remCfg=()=>S.rem||{};
+const ub64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+async function swReg(){if(!('serviceWorker' in navigator))return null;try{return (await navigator.serviceWorker.getRegistration())||null}catch(e){return null}}
+async function remCall(path,body,cfg){cfg=cfg||remCfg();const r=await fetch(cfg.url.replace(/\/$/,'')+path,{method:'POST',headers:{'Content-Type':'application/json','X-Reset-Key':cfg.key},body:JSON.stringify(body||{})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('error '+r.status));return j}
+const doneDates=()=>CORE.filter(d=>S.done[d.id]).map(d=>d.d);
+let syncT=0;
+function syncDone(){if(!remCfg().on)return;clearTimeout(syncT);syncT=setTimeout(()=>remCall('/done',{done:doneDates()}).catch(()=>{}),600)}
+const remMsg=t=>{const p=document.getElementById('remMsg');if(p)p.textContent=t};
+async function renderRem(){
+  const c=remCfg();
+  if(isIOS&&!standalone){remEl.innerHTML='<p class="rm">Open Reset from the home screen icon to turn on reminders. iPhones only allow them in the installed app.</p>';return}
+  const reg=await swReg();
+  if(!reg||!('PushManager' in window)||!('Notification' in window)){remEl.innerHTML='<p class="rm">Reminders work in the installed app opened from the GitHub link. This view can\'t receive them.</p>';return}
+  if(c.on){
+    remEl.innerHTML='<p class="rm"><b>On for this phone.</b> At 6 pm on workout days, if that day\'s workout isn\'t ticked off, a reminder goes out.</p><div class="chips"><button class="btn g" id="remTest">Send a test</button><button class="btn g" id="remOff">Turn off</button></div><p class="rm" id="remMsg"></p>';
+    document.getElementById('remTest').onclick=()=>{remMsg('Sending...');remCall('/test').then(j=>remMsg(j.sent&&j.sent.length?'Sent, it should arrive in a few seconds.':'No phone is registered yet.')).catch(e=>remMsg('Could not send: '+e.message))};
+    document.getElementById('remOff').onclick=async()=>{try{const sub=await reg.pushManager.getSubscription();if(sub){await remCall('/unsubscribe',{endpoint:sub.endpoint}).catch(()=>{});await sub.unsubscribe()}}catch(e){}S.rem=Object.assign({},c,{on:false});save();renderRem()};
+    return;
+  }
+  remEl.innerHTML='<p class="rm">A 6 pm reminder on compulsory workout days, only if that day\'s workout isn\'t ticked off yet. Bonus and rest days stay quiet.</p>'
+   +(REMIND_URL?'':'<label class="rf">Reminder server address<input id="remUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://reset-reminders.yourname.workers.dev" value="'+esc(c.url||'')+'"></label>')
+   +'<label class="rf">Reminder code<input id="remKey" type="password" autocomplete="off"></label><button class="btn" id="remOn">Turn on 6 pm reminders</button><p class="rm" id="remMsg"></p>';
+  document.getElementById('remOn').onclick=enableRem;
+}
+async function enableRem(){
+  const url=(REMIND_URL||document.getElementById('remUrl').value).trim(),key=document.getElementById('remKey').value.trim();
+  if(!/^https:\/\//.test(url)||!key){remMsg('Add the server address and the code first.');return}
+  try{
+    const perm=await Notification.requestPermission();
+    if(perm!=='granted'){remMsg('Notifications are blocked. Allow them for Reset in the phone\'s Settings, then try again.');return}
+    remMsg('Connecting...');
+    const reg=await swReg(),vk=await (await fetch(url.replace(/\/$/,'')+'/vapid')).json();
+    const old=await reg.pushManager.getSubscription();if(old)await old.unsubscribe();
+    const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ub64(vk.key)});
+    const cfg={url,key,on:true};
+    await remCall('/subscribe',{subscription:sub.toJSON()},cfg);
+    S.rem=cfg;save();
+    await remCall('/done',{done:doneDates()},cfg);
+    renderRem();
+  }catch(e){remMsg('Could not turn on: '+e.message)}
+}
+renderRem();syncDone();
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
 </script>

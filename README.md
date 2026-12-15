@@ -7,6 +7,7 @@ A home-first training plan with a gym option for every session, running Tuesday 
 - How to demos: a looping animated figure and form tips for every home move, plus a video link for every exercise
 - Progress saves on the device, with no account or body weight tracking
 - Installable as a home screen app, and works offline after the first visit
+- Optional 6 pm reminders on compulsory workout days that aren't ticked off yet (setup in `reminders/README.md`)
 
 ## Install on a phone
 
@@ -17,4 +18,5 @@ A home-first training plan with a gym option for every session, running Tuesday 
 
 - `index.html`: the full plan and tracker
 - `manifest.webmanifest`, icons: app name and home screen icon
-- `sw.js`: offline support
+- `sw.js`: offline support and reminder notifications
+- `reminders/`: the Cloudflare Worker that sends the 6 pm reminders
