@@ -1,8 +1,8 @@
 # Six Week Reset
 
-A home-first training plan with a gym option for every session, running Monday Dec 7, 2026 to Sunday Jan 17, 2027.
+A home-first training plan with a gym option for every session, running Tuesday Dec 15, 2026 to Sunday Jan 24, 2027.
 
-- Five sessions a week: Strength A, Walk day, Strength B, Cardio mix, Full body circuit
+- Three workouts a week: Strength A (Mon), Strength B (Wed), Full body circuit (Fri), with an optional bonus walk (Tue) and cardio mix (Sat)
 - Built-in timers for every timed block (walk intervals, skipping rope rounds, circuits, planks, stretches)
 - How to demos: a looping animated figure and form tips for every home move, plus a video link for every exercise
 - Progress saves on the device, with no account or body weight tracking
