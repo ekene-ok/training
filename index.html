@@ -153,9 +153,10 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
       <li>A quick check-in with a doctor before starting a new plan is a good idea</li>
       <li>Missed a day? Skip it and carry on with the next one, no catching up</li>
     </ul></details>
-    <h2 style="margin-top:30px">Reminders</h2>
-    <div id="rem"></div>
-    <p style="margin-top:18px"><button class="btn g" id="reset">Reset all progress</button></p>
+    <details class="set" style="margin-top:30px"><summary>Settings · 6 pm reminders: <span id="remState">checking</span></summary>
+      <div id="rem"></div>
+      <p style="margin-top:18px"><button class="btn g" id="reset">Reset all progress</button></p>
+    </details>
   </section>
 </div>
 
@@ -532,18 +533,21 @@ async function remCall(path,body,cfg){cfg=cfg||remCfg();const r=await fetch(cfg.
 const doneDates=()=>CORE.filter(d=>S.done[d.id]).map(d=>d.d);
 let syncT=0;
 function syncDone(){if(!remCfg().on)return;clearTimeout(syncT);syncT=setTimeout(()=>remCall('/done',{done:doneDates()}).catch(()=>{}),600)}
+const remState=t=>{const e=document.getElementById('remState');if(e)e.textContent=t};
 const remMsg=t=>{const p=document.getElementById('remMsg');if(p)p.textContent=t};
 async function renderRem(){
   const c=remCfg();
-  if(isIOS&&!standalone){remEl.innerHTML='<p class="rm">Open Reset from the home screen icon to turn on reminders. iPhones only allow them in the installed app.</p>';return}
+  if(isIOS&&!standalone){remState('home screen app only');remEl.innerHTML='<p class="rm">Open Reset from the home screen icon to turn on reminders. iPhones only allow them in the installed app.</p>';return}
   const reg=await swReg();
-  if(!reg||!('PushManager' in window)||!('Notification' in window)){remEl.innerHTML='<p class="rm">Reminders work in the installed app opened from the GitHub link. This view can\'t receive them.</p>';return}
+  if(!reg||!('PushManager' in window)||!('Notification' in window)){remState('not available here');remEl.innerHTML='<p class="rm">Reminders work in the installed app opened from the GitHub link. This view can\'t receive them.</p>';return}
   if(c.on){
+    remState('on');
     remEl.innerHTML='<p class="rm"><b>On for this phone.</b> At 6 pm on workout days, if that day\'s workout isn\'t ticked off, a reminder goes out.</p><div class="chips"><button class="btn g" id="remTest">Send a test</button><button class="btn g" id="remOff">Turn off</button></div><p class="rm" id="remMsg"></p>';
     document.getElementById('remTest').onclick=()=>{remMsg('Sending...');remCall('/test').then(j=>remMsg(j.sent&&j.sent.length?'Sent, it should arrive in a few seconds.':'No phone is registered yet.')).catch(e=>remMsg('Could not send: '+e.message))};
     document.getElementById('remOff').onclick=async()=>{try{const sub=await reg.pushManager.getSubscription();if(sub){await remCall('/unsubscribe',{endpoint:sub.endpoint}).catch(()=>{});await sub.unsubscribe()}}catch(e){}S.rem=Object.assign({},c,{on:false});save();renderRem()};
     return;
   }
+  remState('off');
   remEl.innerHTML='<p class="rm">A 6 pm reminder on compulsory workout days, only if that day\'s workout isn\'t ticked off yet. Bonus and rest days stay quiet.</p>'
    +(REMIND_URL?'':'<label class="rf">Reminder server address<input id="remUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://reset-reminders.yourname.workers.dev" value="'+esc(c.url||'')+'"></label>')
    +'<label class="rf">Reminder code<input id="remKey" type="password" autocomplete="off"></label><button class="btn" id="remOn">Turn on 6 pm reminders</button><p class="rm" id="remMsg"></p>';
