@@ -521,7 +521,7 @@ document.addEventListener('visibilitychange',async()=>{if(document.visibilitySta
 
 render();
 /* reminders: 6 pm push on compulsory days when the workout is not ticked off */
-const REMIND_URL='';
+const REMIND_URL='https://reset-reminders.ekene-ok.workers.dev';
 const remEl=document.getElementById('rem');
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;

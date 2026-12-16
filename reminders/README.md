@@ -36,7 +36,7 @@ A small Cloudflare Worker that sends a push notification at 6 pm Toronto time on
 ## Turn it on for his phone
 
 1. Open Reset from the home screen icon (on iPhone, notifications only work in the installed app, iOS 16.4 or later)
-2. Scroll to Reminders, enter the server address and the reminder code, then tap Turn on 6 pm reminders
+2. Scroll to Reminders, enter the reminder code, then tap Turn on 6 pm reminders (the server address is built into the app)
 3. Tap Allow when the phone asks about notifications
 4. Tap Send a test, and a notification should arrive within a few seconds
 
