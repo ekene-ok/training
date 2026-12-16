@@ -52,6 +52,24 @@ Edit `MESSAGE` in `wrangler.toml` and run `npx wrangler deploy` again, or change
 curl -H "X-Reset-Key: YOUR_CODE" https://reset-reminders.yourname.workers.dev/status
 ```
 
+## Testing
+
+Replace `YOUR_CODE` with your reminder code.
+
+- Plain test notification to every registered phone:
+
+  ```
+  curl -X POST -H "X-Reset-Key: YOUR_CODE" https://reset-reminders.ekene-ok.workers.dev/test
+  ```
+
+- The real 6 pm check, run right now (sends only if today has a compulsory workout that is not ticked off):
+
+  ```
+  curl -X POST -H "X-Reset-Key: YOUR_CODE" https://reset-reminders.ekene-ok.workers.dev/check
+  ```
+
+- `{"sent":[201]}` means Apple accepted the notification for one phone. `{"sent":[]}` means no phone is registered yet
+
 ## How it works
 
 - The cron runs at 22:00 and 23:00 UTC. The code only sends when it is 6 pm in Toronto, so it stays correct through daylight saving changes

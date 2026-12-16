@@ -148,6 +148,10 @@ export default {
       const message = env.MESSAGE || DEFAULT_MESSAGE;
       return json({ sent: await pushAll(env, { title: "Test reminder, Six Week Reset", body: message, tag: "reset-test" }) });
     }
+    if (path === "/check") {
+      // Runs the real 6 pm check right now, for testing: sends only if today has a compulsory workout that is not done
+      return json(await check(env, new Date(), true));
+    }
     if (path === "/status") {
       const { date } = toronto();
       return json({ today: date, workout: SCHEDULE[date] || null, doneToday: !!(await env.REMIND.get("done:" + date)), phones: ((await env.REMIND.get("subs", "json")) || []).length });
